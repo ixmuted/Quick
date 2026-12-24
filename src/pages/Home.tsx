@@ -2,19 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Code2,
-  Cpu,
-  Database,
-  GitBranch,
-  Globe,
   Layout,
-  Server,
-  Terminal,
   Star,
   GitFork,
   Github,
-  Zap,
-  Package,
-  Layers,
   ChevronUp,
   Activity,
   BookOpen,
@@ -42,19 +33,21 @@ import { RepoLogo } from '../components/RepoLogo';
 import { useCountUp } from '../hooks/useCountUp';
 import { Tooltip } from '../components/Tooltip';
 import { useToast } from '../components/ToastProvider';
-
-/* ─── SVG Icons for Rust & WASM ─── */
-const RustIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-    <path d="M23.634 11.584l-1.072-.662a12.078 12.078 0 00-.01-.145l.93-.83a.328.328 0 00-.098-.543l-1.19-.445a11.945 11.945 0 00-.045-.14l.777-.97a.328.328 0 00-.2-.518l-1.254-.21a12.148 12.148 0 00-.08-.13l.605-1.085a.328.328 0 00-.294-.488l-1.27.027a12.2 12.2 0 00-.112-.113l.42-1.173a.328.328 0 00-.376-.432l-1.243.258a12.3 12.3 0 00-.139-.093l.224-1.228a.328.328 0 00-.449-.366l-1.176.483a12.4 12.4 0 00-.162-.07l.022-1.243a.328.328 0 00-.512-.287l-1.072.696a12.5 12.5 0 00-.18-.046L15.7.647a.328.328 0 00-.561-.198l-.934.895a12.55 12.55 0 00-.19-.02l-.58-1.133a.328.328 0 00-.585 0l-.58 1.133a12.55 12.55 0 00-.19.02L11.145.45a.328.328 0 00-.56.198l-.18.947a12.5 12.5 0 00-.18.046L9.152.944a.328.328 0 00-.512.287l.022 1.243a12.4 12.4 0 00-.163.07L7.325 2.06a.328.328 0 00-.449.366l.224 1.228a12.3 12.3 0 00-.139.093L5.718 3.49a.328.328 0 00-.376.432l.42 1.173a12.2 12.2 0 00-.112.113L4.38 5.18a.328.328 0 00-.294.488l.605 1.085a12.148 12.148 0 00-.08.13l-1.254.21a.328.328 0 00-.2.518l.777.97a11.945 11.945 0 00-.045.14l-1.19.445a.328.328 0 00-.098.543l.93.83c-.004.048-.007.097-.01.145L.366 11.584a.328.328 0 000 .56l1.072.663c.003.048.006.097.01.145l-.93.83a.328.328 0 00.098.543l1.19.445c.014.047.03.093.045.14l-.777.97a.328.328 0 00.2.518l1.254.21c.026.044.052.087.08.13l-.605 1.085a.328.328 0 00.294.487l1.27-.027c.036.039.073.077.112.113l-.42 1.173a.328.328 0 00.376.432l1.243-.258c.046.032.092.063.139.093l-.224 1.228a.328.328 0 00.449.366l1.176-.483c.053.024.107.047.162.07l-.022 1.243a.328.328 0 00.512.287l1.072-.696c.06.016.12.032.18.046l.18.947a.328.328 0 00.56.198l.934-.895c.063.007.127.014.19.02l.58 1.133a.328.328 0 00.585 0l.58-1.133c.063-.006.127-.013.19-.02l.934.895a.328.328 0 00.56-.198l.181-.947c.06-.014.12-.03.18-.046l1.072.696a.328.328 0 00.512-.287l-.022-1.243c.055-.023.109-.046.162-.07l1.176.483a.328.328 0 00.449-.366l-.224-1.228c.047-.03.093-.061.139-.093l1.243.258a.328.328 0 00.376-.432l-.42-1.173c.039-.036.076-.074.112-.113l1.27.027a.328.328 0 00.294-.487l-.605-1.085c.028-.043.054-.086.08-.13l1.254-.21a.328.328 0 00.2-.518l-.777-.97c.015-.047.031-.093.045-.14l1.19-.445a.328.328 0 00.098-.543l-.93-.83c.004-.048.007-.097.01-.145l1.072-.663a.328.328 0 000-.56zM12 17.5a5.5 5.5 0 110-11 5.5 5.5 0 010 11zm0-9.5a4 4 0 100 8 4 4 0 000-8z" />
-  </svg>
-);
-
-const WasmIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-    <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
-  </svg>
-);
+import {
+  RustIcon,
+  WasmIcon,
+  TypeScriptIcon,
+  ReactIcon,
+  NodeJsIcon,
+  NextJsIcon,
+  PostgreSQLIcon,
+  GraphQLIcon,
+  DockerIcon,
+  LinuxIcon,
+  ViteIcon,
+  TailwindIcon,
+  NpmIcon,
+} from '../components/TechIcons';
 
 /* ─── Typing animation hook ─── */
 function useTypingEffect(phrases: string[], typingSpeed = 70, pauseMs = 1600) {
@@ -131,18 +124,18 @@ function SectionDivider({ label }: { label?: string }) {
 
 /* ─── Skill item ─── */
 const SKILLS = [
-  { name: 'TypeScript', icon: <Code2 className="h-4 w-4" />, color: '#3178c6', level: 'Advanced' },
-  { name: 'React', icon: <Layout className="h-4 w-4" />, color: '#61dafb', level: 'Advanced' },
-  { name: 'Node.js', icon: <Server className="h-4 w-4" />, color: '#68a063', level: 'Intermediate' },
-  { name: 'Next.js', icon: <Globe className="h-4 w-4" />, color: '#888', level: 'Intermediate' },
-  { name: 'PostgreSQL', icon: <Database className="h-4 w-4" />, color: '#336791', level: 'Intermediate' },
-  { name: 'GraphQL', icon: <GitBranch className="h-4 w-4" />, color: '#e535ab', level: 'Learning' },
-  { name: 'Docker', icon: <Cpu className="h-4 w-4" />, color: '#2496ed', level: 'Intermediate' },
-  { name: 'Linux', icon: <Terminal className="h-4 w-4" />, color: '#ffcc00', level: 'Advanced' },
-  { name: 'Vite', icon: <Zap className="h-4 w-4" />, color: '#bd34fe', level: 'Advanced' },
-  { name: 'Tailwind', icon: <Layers className="h-4 w-4" />, color: '#38bdf8', level: 'Advanced' },
-  { name: 'npm', icon: <Package className="h-4 w-4" />, color: '#cc3534', level: 'Advanced' },
-  { name: 'Rust', icon: <Activity className="h-4 w-4" />, color: '#dea584', level: 'Learning' },
+  { name: 'TypeScript', icon: <TypeScriptIcon className="h-4 w-4" />, color: '#3178c6', level: 'Advanced' },
+  { name: 'React', icon: <ReactIcon className="h-4 w-4" />, color: '#61dafb', level: 'Advanced' },
+  { name: 'Node.js', icon: <NodeJsIcon className="h-4 w-4" />, color: '#68a063', level: 'Intermediate' },
+  { name: 'Next.js', icon: <NextJsIcon className="h-4 w-4" />, color: '#888', level: 'Intermediate' },
+  { name: 'PostgreSQL', icon: <PostgreSQLIcon className="h-4 w-4" />, color: '#336791', level: 'Intermediate' },
+  { name: 'GraphQL', icon: <GraphQLIcon className="h-4 w-4" />, color: '#e535ab', level: 'Learning' },
+  { name: 'Docker', icon: <DockerIcon className="h-4 w-4" />, color: '#2496ed', level: 'Intermediate' },
+  { name: 'Linux', icon: <LinuxIcon className="h-4 w-4" />, color: '#ffcc00', level: 'Advanced' },
+  { name: 'Vite', icon: <ViteIcon className="h-4 w-4" />, color: '#bd34fe', level: 'Advanced' },
+  { name: 'Tailwind', icon: <TailwindIcon className="h-4 w-4" />, color: '#38bdf8', level: 'Advanced' },
+  { name: 'npm', icon: <NpmIcon className="h-4 w-4" />, color: '#cc3534', level: 'Advanced' },
+  { name: 'Rust', icon: <RustIcon className="h-4 w-4" />, color: '#dea584', level: 'Learning' },
 ];
 
 const levelColors: Record<string, string> = {
